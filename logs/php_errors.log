@@ -1,0 +1,28 @@
+[23-Oct-2025 03:36:51 Europe/Berlin] PHP Warning:  require_once(../config.php): Failed to open stream: No such file or directory in C:\Users\tugf8i2\Downloads\xampp\htdocs\ClinicaSalus\coneccion\conexion.php on line 14
+[23-Oct-2025 03:36:51 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required '../config.php' (include_path='\Users\tugf8i2\Downloads\xampp\php\PEAR') in C:\Users\tugf8i2\Downloads\xampp\htdocs\ClinicaSalus\coneccion\conexion.php:14
+Stack trace:
+#0 C:\Users\tugf8i2\Downloads\xampp\htdocs\ClinicaSalus\install.php(60): conectarBD()
+#1 C:\Users\tugf8i2\Downloads\xampp\htdocs\ClinicaSalus\install.php(188): verificar_conexion_bd()
+#2 {main}
+  thrown in C:\Users\tugf8i2\Downloads\xampp\htdocs\ClinicaSalus\coneccion\conexion.php on line 14
+[23-Oct-2025 03:37:02 Europe/Berlin] PHP Warning:  require_once(../config.php): Failed to open stream: No such file or directory in C:\Users\tugf8i2\Downloads\xampp\htdocs\ClinicaSalus\coneccion\conexion.php on line 14
+[23-Oct-2025 03:37:02 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required '../config.php' (include_path='\Users\tugf8i2\Downloads\xampp\php\PEAR') in C:\Users\tugf8i2\Downloads\xampp\htdocs\ClinicaSalus\coneccion\conexion.php:14
+Stack trace:
+#0 C:\Users\tugf8i2\Downloads\xampp\htdocs\ClinicaSalus\install.php(60): conectarBD()
+#1 C:\Users\tugf8i2\Downloads\xampp\htdocs\ClinicaSalus\install.php(188): verificar_conexion_bd()
+#2 {main}
+  thrown in C:\Users\tugf8i2\Downloads\xampp\htdocs\ClinicaSalus\coneccion\conexion.php on line 14
+[23-Oct-2025 03:37:37 Europe/Berlin] PHP Warning:  require_once(../config.php): Failed to open stream: No such file or directory in C:\Users\tugf8i2\Downloads\xampp\htdocs\ClinicaSalus\coneccion\conexion.php on line 14
+[23-Oct-2025 03:37:37 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required '../config.php' (include_path='\Users\tugf8i2\Downloads\xampp\php\PEAR') in C:\Users\tugf8i2\Downloads\xampp\htdocs\ClinicaSalus\coneccion\conexion.php:14
+Stack trace:
+#0 C:\Users\tugf8i2\Downloads\xampp\htdocs\ClinicaSalus\install.php(60): conectarBD()
+#1 C:\Users\tugf8i2\Downloads\xampp\htdocs\ClinicaSalus\install.php(188): verificar_conexion_bd()
+#2 {main}
+  thrown in C:\Users\tugf8i2\Downloads\xampp\htdocs\ClinicaSalus\coneccion\conexion.php on line 14
+[23-Oct-2025 04:57:59 Europe/Berlin] PHP Warning:  require_once(../config.php): Failed to open stream: No such file or directory in C:\Users\tugf8i2\Downloads\xampp\htdocs\ClinicaSalus\coneccion\conexion.php on line 14
+[23-Oct-2025 04:57:59 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required '../config.php' (include_path='\Users\tugf8i2\Downloads\xampp\php\PEAR') in C:\Users\tugf8i2\Downloads\xampp\htdocs\ClinicaSalus\coneccion\conexion.php:14
+Stack trace:
+#0 C:\Users\tugf8i2\Downloads\xampp\htdocs\ClinicaSalus\install.php(60): conectarBD()
+#1 C:\Users\tugf8i2\Downloads\xampp\htdocs\ClinicaSalus\install.php(188): verificar_conexion_bd()
+#2 {main}
+  thrown in C:\Users\tugf8i2\Downloads\xampp\htdocs\ClinicaSalus\coneccion\conexion.php on line 14

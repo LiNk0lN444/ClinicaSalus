@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiénes Somos - Clínica Salus</title>
+  <link rel="shortcut icon" type="image/x-icon" href="../img/clinica_salus.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      transition: all 0.3s ease;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background: linear-gradient(to bottom, #e0f2ff, #b3d9ff);
+      background-image: url("../img/clinica_salus.2.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #003f6b;
+    }
+
+    @keyframes slideInFromTop {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes scaleIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    header {
+      background: linear-gradient(135deg, #005b96, #007bff);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      animation: slideInFromTop 1s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(255,255,255,0.1),
+        rgba(255,255,255,0.1) 10px,
+        transparent 10px,
+        transparent 20px
+      );
+      animation: slideInFromTop 2s ease-out;
+    }
+
+    header > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo {
+      position: absolute;
+      top: 10px;
+      left: 20px;
+      height: 80px;
+      animation: scaleIn 1.5s ease;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.1);
+    }
+
+    .intro h2 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .subtitulo {
+      font-size: 20px;
+      color: rgba(255,255,255,0.9);
+    }
+
+    nav {
+      background: linear-gradient(135deg, #003f6b, #005b96);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      animation: slideInFromTop 1.2s ease-out;
+    }
+
+    .nav-left, .nav-right {
+      display: flex;
+      align-items: center;
+    }
+
+    nav a {
+      color: white;
+      padding: 15px 20px;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    nav a:hover {
+      background-color: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: white;
+      transition: width 0.3s ease, left 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+      left: 0;
+    }
+
+    .contenido {
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      animation: fadeIn 1.5s ease-in 0.5s both;
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease;
+    }
+
+    .contenido:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+    }
+
+    .contenido h3 {
+      background: linear-gradient(45deg, #007bff, #0056b3);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 28px;
+      margin-top: 40px;
+      margin-bottom: 20px;
+      animation: slideInFromTop 1s ease-in-out;
+    }
+
+    .contenido p {
+      font-size: 18px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      animation: fadeIn 1s ease-in 0.5s both;
+    }
+
+    footer {
+      background: linear-gradient(135deg, #003f6b, #005b96);
+      color: white;
+      text-align: center;
+      padding: 30px;
+      margin-top: 60px;
+      animation: fadeIn 2s ease-in;
+    }
+
+    footer:hover {
+      transform: scale(1.02);
+    }
+
+    @media (max-width: 768px) {
+      .intro h2 {
+        font-size: 32px;
+      }
+
+      nav {
+        flex-direction: column;
+      }
+
+      .contenido {
+        margin: 20px;
+        padding: 20px;
+      }
+
+      .logo {
+        height: 50px;
+        top: 10px;
+        left: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="../img/clinica_salus.png" alt="Logo de Clínica Salus" class="logo">
+    <div class="intro">
+      <h2>Quiénes Somos</h2>
+      <p class="subtitulo">Clínica Salus: Cuidando tu Bienestar con Profesionalismo y Cercanía</p>
+    </div>
+  </header>
+  <nav>
+    <div class="nav-left">
+      <a href="../menu_paciente.php">Inicio</a>
+      <a href="../menus/nosotros.html">Nosotros</a>
+      <a href="../menus/paciente_servicios.php">Servicios</a>
+      
+      <a href="../menus/contato.html">Contacto</a>
+     
+    </div>
+  </nav>
+
+  <main class="contenido">
+    <h3>Más de 25 Años de Excelencia Médica</h3>
+    <p>Clínica Salus lleva sirviendo a la comunidad desde 1998, acumulando más de 25 años de experiencia dedicada al cuidado de la salud familiar. Fundada por el Dr. Carlos Martínez, un reconocido médico familiar con visión innovadora, nuestra clínica inició como una consulta pequeña en el corazón de la ciudad. Hoy, somos un referente en atención primaria integral, respaldado por un legado de confianza y resultados excepcionales.</p>
+
+    <h3>Nuestra Misión: Cuidado Integral y Preventivo</h3>
+    <p>Nuestra misión es proporcionar atención médica de calidad excepcional, combinando experiencia acumulada durante décadas con tecnología de vanguardia. Nos enfocamos en la prevención de enfermedades, diagnósticos precisos y tratamientos personalizados, asegurando que cada paciente reciba el cuidado que merece en un ambiente cálido y profesional.</p>
+
+    <h3>Nuestra Filosofía: Tu Bienestar Primero</h3>
+    <p>En Clínica Salus, creemos que la salud es un derecho fundamental. Nuestra filosofía se basa en tres pilares: empatía profunda, compromiso inquebrantable e innovación responsable. Tratamos a cada paciente como si fuera parte de nuestra propia familia, ofreciendo no solo tratamientos médicos, sino también educación sanitaria y apoyo emocional continuo.</p>
+
+    <h3>Un Equipo con 25+ Años de Experiencia Colectiva</h3>
+    <p>Nuestro equipo médico está formado por profesionales especializados con décadas de experiencia en diversas áreas:
+    <ul style="margin: 15px 20px;">
+      <li><strong>Dr. Carlos Martínez:</strong> Fundador y Director Médico General, más de 30 años en medicina familiar.</li>
+      <li><strong>Dra. María González:</strong> Especialista en Pediatría, con 25 años dedicados al cuidado infantil.</li>
+      <li><strong>Dr. Roberto Sánchez:</strong> Cardiología y Medicina Interna, experiencia de 28 años en tratamientos cardiovasculares.</li>
+      <li><strong>Dra. Ana López:</strong> Ginecología y Obstetricia, más de 22 años acompañando a las mujeres en todas las etapas de la vida.</li>
+      <li><strong>Enfermeras y Personal Auxiliar:</strong> Profesionales con certificaciones actualizadas y capacitación continua.</li>
+    </ul>
+    Todos nuestros médicos mantienen actualizaciones constantes en los avances médico-científicos, participando en conferencias internacionales y manteniendo alianzas con hospitales universitarios.</p>
+
+    <h3>Nuestras Instalaciones Modernas</h3>
+    <p>Nuestras instalaciones han evolucionado junto con nuestra comunidad. Contamos con 15 consultorios modernos equipados con tecnología digital, laboratorio clínico integrado, sala de rayos X digital, área de urgencias menores, farmacia propia, y espacios de espera cómodos con servicios de cafetería y WiFi gratuito. Nuestra nueva plataforma digital, desarrollada in-house durante más de 20 años, permitió la telemedicina pionera en la región desde 2005.</p>
+
+    <h3>Reconocimientos y Compromiso Comunitario</h3>
+    <p>Durante nuestros 25 años de servicio hemos recibido numerosos reconocimientos:
+    <ul style="margin: 15px 20px;">
+      <li>Premio a la Excelencia en Atención Primaria (Ministerio de Salud, 2015 y 2020)</li>
+      <li>Certificación en Calidad ISO 9001-2015</li>
+      <li>Primer lugar en Encuesta Salud Regional (2022)</li>
+      <li>50.000+ Pacientes satisfechos y sus familias</li>
+    </ul>
+    Nos comprometemos activamente con la comunidad a través de campañas de vacunación gratuitas, charlas educativas mensuales sobre prevención, y programas escolares de salud infantil. Colaboramos con ONGs locales y participamos en proyectos de investigación sobre enfermedades crónicas.</p>
+
+    <h3>Por Qué Elegir Clínica Salus</h3>
+    <p>
+    <ul style="margin: 15px 20px;">
+      <li><strong>Continuidad de cuidado:</strong> Muchos pacientes llevan con nosotros desde nuestra apertura, siguiendo la misma familia médica generación tras generación.</li>
+      <li><strong>Acceso directo:</strong> Sin trámites complicados ni esperas innecesarias.</li>
+      <li><strong>Cobertura amplia:</strong> Aceptamos más de 20 compañías aseguradoras y ofrecemos planes de financiamiento.</li>
+      <li><strong>Horarios extendidos:</strong> Consultas disponibles de 7:00 AM a 8:00 PM, incluyendo sábados por la mañana.</li>
+      <li><strong>Transparencia:</strong> Precios claros y presupuestos detallados sin costos ocultos.</li>
+    </ul>
+    En Clínica Salus, no solo cuidamos tu salud; preservamos nuestra promesa de hace 25 años: estar siempre a tu lado cuando más lo necesitas.</p>
+
+    <div style="background: linear-gradient(45deg, #e3f2fd, #f3e5f5); padding: 25px; border-radius: 15px; margin-top: 30px; border-left: 4px solid #005b96;">
+      <h4 style="margin-bottom: 15px; color: #005b96;">Nuestro Compromiso Continúa</h4>
+      <p>Más de 25 años de experiencia nos han enseñado que la confianza se construye día a día. Seguimos invirtiendo en formación continua, equipos tecnológicos y expansión de servicios para servir mejor a nuestra comunidad. Tu salud y confianza siguen siendo nuestro mayor motivo de orgullo.</p>
+    </div>
+
+    <p><strong>¡Gracias por ser parte de la familia Salus durante estos 25 años!</strong></p>
+  </main>
+
+  <footer>
+    &copy; 2025 Clínica Salus. Todos los derechos reservados.
+  </footer>
+
+</body>
+</html>

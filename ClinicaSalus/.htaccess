@@ -1,0 +1,162 @@
+# ============================================================================
+# CONFIGURACIÓN DE SEGURIDAD Y RENDIMIENTO - CLÍNICA SALUS
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# PROTECCIÓN BÁSICA DEL SERVIDOR
+# ----------------------------------------------------------------------------
+
+# Deshabilitar listado de directorios
+Options -Indexes
+
+# Ocultar archivos sensibles
+<FilesMatch "\.(htaccess|htpasswd|ini|log|sh|inc|bak)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Proteger archivos de configuración
+<FilesMatch "(config\.php|conexion\.php)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# ----------------------------------------------------------------------------
+# CONFIGURACIÓN DE PHP
+# ----------------------------------------------------------------------------
+
+# Establecer límite de memoria
+php_value memory_limit 128M
+
+# Establecer tiempo máximo de ejecución
+php_value max_execution_time 300
+
+# Establecer tamaño máximo de archivo para uploads
+php_value upload_max_filesize 5M
+php_value post_max_size 6M
+
+# ----------------------------------------------------------------------------
+# CONFIGURACIÓN DE SESIONES
+# ----------------------------------------------------------------------------
+
+# Configuración de cookies de sesión
+php_value session.cookie_httponly 1
+php_value session.cookie_secure 0
+php_value session.use_only_cookies 1
+
+# ----------------------------------------------------------------------------
+# CONFIGURACIÓN DE URL Y REESCRITURA
+# ----------------------------------------------------------------------------
+
+# Habilitar módulo de reescritura
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Redirigir errores 404 a página personalizada
+    ErrorDocument 404 /ClinicaSalus/view/error/404.php
+
+    # Redirigir errores 500 a página personalizada
+    ErrorDocument 500 /ClinicaSalus/view/error/500.php
+
+    # Proteger contra ataques comunes
+    RewriteCond %{REQUEST_METHOD} ^(HEAD|TRACE|DELETE|TRACK) [NC]
+    RewriteRule ^(.*)$ - [F,L]
+
+    # Bloquear acceso a archivos de respaldo
+    RewriteRule \.bak$ - [F,L]
+    RewriteRule \.tmp$ - [F,L]
+</IfModule>
+
+# ----------------------------------------------------------------------------
+# CONFIGURACIÓN DE MIME TYPES
+# ----------------------------------------------------------------------------
+
+# Asegurar tipos MIME correctos
+<IfModule mod_mime.c>
+    AddType application/x-httpd-php .php
+    AddType text/css .css
+    AddType text/javascript .js
+    AddType image/jpeg .jpg .jpeg
+    AddType image/png .png
+    AddType image/gif .gif
+    AddType application/pdf .pdf
+</IfModule>
+
+# ----------------------------------------------------------------------------
+# CONFIGURACIÓN DE CACHE
+# ----------------------------------------------------------------------------
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+
+    # Cache para imágenes (30 días)
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/gif "access plus 30 days"
+
+    # Cache para CSS y JS (7 días)
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+
+    # Sin cache para PHP
+    ExpiresByType application/x-httpd-php "access plus 0 seconds"
+</IfModule>
+
+# ----------------------------------------------------------------------------
+# CONFIGURACIÓN DE COMPRESIÓN
+# ----------------------------------------------------------------------------
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+</IfModule>
+
+# ----------------------------------------------------------------------------
+# CONFIGURACIÓN DE HEADERS DE SEGURIDAD
+# ----------------------------------------------------------------------------
+
+<IfModule mod_headers.c>
+    # Proteger contra clickjacking
+    Header always append X-Frame-Options SAMEORIGIN
+
+    # Prevenir ataques de MIME sniffing
+    Header always set X-Content-Type-Options nosniff
+
+    # Habilitar protección XSS (si el navegador lo soporta)
+    Header always set X-XSS-Protection "1; mode=block"
+
+    # Configuración de cache para recursos estáticos
+    <FilesMatch "\.(css|js|png|jpg|jpeg|gif|ico|svg)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+
+    # Sin cache para archivos PHP
+    <FilesMatch "\.php$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires 0
+    </FilesMatch>
+</IfModule>
+
+# ----------------------------------------------------------------------------
+# CONFIGURACIÓN DE LOGS DE ERROR
+# ----------------------------------------------------------------------------
+
+# Log de errores PHP
+php_flag log_errors on
+php_value error_log logs/php_errors.log
+
+# Mostrar errores solo en desarrollo (cambiar a Off en producción)
+php_flag display_errors off
+php_flag display_startup_errors off
+
+# ============================================================================
+# FIN DE CONFIGURACIÓN
+# ============================================================================

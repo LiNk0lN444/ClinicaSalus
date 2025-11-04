@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacto - Clínica Salus</title>
+  <link rel="shortcut icon" type="image/x-icon" href="../img/clinica_salus.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: all 0.3s ease;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #003f6b;
+      background: linear-gradient(to bottom, #e0f2ff, #b3d9ff);
+      background-image: url("../img/clinica_salus.2.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    @keyframes slideInFromTop {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes bounceIn {
+      from { transform: scale(0.8); opacity: 0; }
+      50% { transform: scale(1.05); opacity: 1; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes slideInUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    header {
+      background: linear-gradient(135deg, #005b96, #007bff);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      animation: slideInFromTop 1s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(255,255,255,0.1),
+        rgba(255,255,255,0.1) 10px,
+        transparent 10px,
+        transparent 20px
+      );
+      animation: slideInFromTop 2s ease-out;
+    }
+
+    header > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo-img {
+      height: 100px;
+      margin-right: 20px;
+      animation: bounceIn 1.5s ease;
+      transition: transform 0.3s ease;
+    }
+
+    .logo-img:hover {
+      transform: scale(1.1);
+    }
+
+    .intro h2 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .subtitulo {
+      font-size: 20px;
+      color: rgba(255,255,255,0.9);
+    }
+
+    nav {
+      background: linear-gradient(135deg, #003f6b, #005b96);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 10px 20px;
+      animation: slideInFromTop 1.2s ease-out;
+    }
+
+    nav a {
+      color: white;
+      padding: 15px 20px;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    nav a:hover {
+      background-color: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: white;
+      transition: width 0.3s ease, left 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+      left: 0;
+    }
+
+    .contenido {
+      max-width: 900px;
+      margin: 60px auto 60px;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      animation: fadeIn 1.5s ease-in 0.5s both;
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease;
+    }
+
+    .contenido:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+    }
+
+    .contenido h3 {
+      background: linear-gradient(45deg, #007bff, #0056b3);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 32px;
+      margin-bottom: 20px;
+      animation: slideInUp 1s ease-out;
+    }
+
+    .contenido p {
+      font-size: 18px;
+      line-height: 1.8;
+      margin-bottom: 15px;
+      color: #333;
+      animation: fadeIn 1s ease-in 0.7s both;
+    }
+
+    .email-link {
+      font-size: 22px;
+      font-weight: bold;
+      color: #005b96;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .email-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .email-link:hover {
+      color: #007bff;
+      transform: scale(1.05);
+    }
+
+    .email-link:hover::before {
+      left: 100%;
+    }
+
+    footer {
+      background: linear-gradient(135deg, #003f6b, #005b96);
+      color: white;
+      text-align: center;
+      padding: 30px;
+      animation: fadeIn 2s ease-in;
+    }
+
+    footer:hover {
+      transform: scale(1.01);
+    }
+
+    .wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (max-width: 768px) {
+      .logo-container {
+        flex-direction: column;
+      }
+
+      .logo-img {
+        height: 80px;
+        margin-bottom: 10px;
+        margin-right: 0;
+      }
+
+      .intro h2 {
+        font-size: 32px;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      nav a {
+        padding: 10px 12px;
+      }
+
+      .contenido {
+        margin: 20px;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body class="wrapper">
+  <header>
+    <div class="logo-container">
+      <img src="../img/clinica_salus.png" class="logo-img" alt="Logo de Clínica Salus">
+      <div class="intro">
+        <h2>Contacto</h2>
+        <p class="subtitulo">Clínica Salus: Cuidando tu Bienestar con Profesionalismo y Cercanía</p>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <a href="../menu_paciente.php">Inicio</a>
+    <a href="../menus/nosotros.html">Nosotros</a>
+    <a href="../menus/paciente_servicios.php">Servicios</a>
+    
+    <a href="#">Contacto</a>
+    
+  </nav>
+
+  <main class="contenido">
+    <h3>📞 Centro de Atención al Paciente</h3>
+    <p>En Clínica Salus, priorizamos la comunicación abierta y la atención personalizada. Si necesitas información sobre nuestros servicios, agendar citas, resolver inquietudes o hacer consultas médicas, tienes múltiples canales a tu disposición.</p>
+
+    <h3>📍 Información de Contacto Principal</h3>
+    <div style="background: linear-gradient(45deg, #e3f2fd, #f0f8ff); padding: 25px; border-radius: 15px; margin: 20px 0; border-left: 4px solid #005b96;">
+      <strong>Ubicación:</strong> Av. Principal 1234, Centro, Ciudad<br>
+      <strong>Teléfono Principal:</strong> <span style="color: #005b96; font-weight: bold;">(+57) 601-555-0100</span><br>
+      <strong>Línea de Urgencias:</strong> <span style="color: #dc3545; font-weight: bold;">(+57) 318-999-9911</span> (24/7)<br>
+      <strong>Email General:</strong> <a href="mailto:info@clinicasalus.com" class="email-link">info@clinicasalus.com</a><br>
+      <strong>Email Médico:</strong> <a href="mailto:medico@clinicasalus.com" class="email-link">medico@clinicasalus.com</a>
+    </div>
+
+    <h3>🕒 Horarios de Atención</h3>
+    <div style="background: linear-gradient(45deg, #f3e5f5, #fce4ec); padding: 20px; border-radius: 15px; margin: 20px 0; border-left: 4px solid #9c27b0;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+        <div>
+          <strong>Lunes - Viernes:</strong><br>
+          Atención Médica: 7:00 AM - 8:00 PM<br>
+          Laboratorio: 7:00 AM - 6:00 PM<br>
+          Gestion Turnos: 24/7 (línea telefónica)
+        </div>
+        <div>
+          <strong>Sábados:</strong><br>
+          Atención Médica: 8:00 AM - 1:00 PM<br>
+          Urgencias: Día completo<br>
+          <strong>Domingos y Festivos:</strong><br>
+          Urgencias Residentes: 24/7
+        </div>
+      </div>
+    </div>
+
+    <h3>📱 Canales Digitales</h3>
+    <div style="background: linear-gradient(45deg, #e8f5e8, #f1f8e9); padding: 20px; border-radius: 15px; margin: 20px 0; border-left: 4px solid #4caf50;">
+      <strong>WhatsApp Empresarial:</strong><br>
+      <span style="color: #25d366; font-weight: bold; font-size: 18px;">(+57) 315-000-2222</span><br>
+      Consultas rápidas, resultados laboratorio, recordatorios<br><br>
+
+      <strong>Nuestra App Móvil:</strong><br>
+      Descarga "Clínica Salus" desde Google Play o App Store<br>
+      Gestión de citas, chat con médicos, acceso a historias<br><br>
+
+      <strong>Redes Sociales:</strong><br>
+      <a href="#" style="color: #1877f2;">Facebook:</a> @clinicaSalus<br>
+      <a href="#" style="color: #0077b5;">LinkedIn:</a> Clínica Salus - Centro Médico<br>
+      <a href="#" style="color: #e4405f;">Instagram:</a> @salus_salud
+    </div>
+
+    <h3>🚑 Servicios de Urgencias y Emergencias</h3>
+    <div style="background: linear-gradient(45deg, #ffebee, #fce4ec); padding: 20px; border-radius: 15px; margin: 20px 0; border-left: 4px solid #f44336;">
+      <strong>Para emergencias médicas:</strong> <span style="color: #f44336; font-weight: bold;">Llama al 911 o dirígete a la clínica inmediatamente</span><br><br>
+      <strong>Servicios de Ambulancia:</strong> (+57) 301-555-0199<br>
+      <strong>Código Azul (Paro Cardíaco):</strong> Personal capacitado disponible 24/7<br>
+      <strong>Unidad de Cuidados Intensivos:</strong> Monitorizada las 24 horas
+    </div>
+
+    <h3>💼 Departamentos Especializados</h3>
+    <div style="margin: 20px 0;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px;">
+        <div style="background: rgba(255,255,255,0.8); padding: 15px; border-radius: 10px;">
+          <strong>🏥 Gestión de Citas:</strong><br>
+          Tel: (+57) 601-555-0101<br>
+          WhatsApp: Sí disponible
+        </div>
+        <div style="background: rgba(255,255,255,0.8); padding: 15px; border-radius: 10px;">
+          <strong>📋 Admisiones y Facturación:</strong><br>
+          Tel: (+57) 601-555-0102<br>
+          Email: admisiones@clinicasalus.com
+        </div>
+        <div style="background: rgba(255,255,255,0.8); padding: 15px; border-radius: 10px;">
+          <strong>🩺 Servicios Médicos:</strong><br>
+          Tel: (+57) 601-555-0103<br>
+          Directo con Médicos: Disponible 24/7
+        </div>
+        <div style="background: rgba(255,255,255,0.8); padding: 15px; border-radius: 10px;">
+          <strong>💊 Farmacia:</strong><br>
+          Tel: (+57) 601-555-0104<br>
+          Horarios: 24 horas in situ
+        </div>
+      </div>
+    </div>
+
+    <h3>💬 ¿Cómo Te Podemos Ayudar Hoy?</h3>
+    <p>Nuestro equipo de atención al cliente, con más de 25 años de experiencia, está capacitado para responder tus consultas en menos de 24 horas. Para asuntos urgentes, no dudes en llamarnos directamente.</p>
+
+    <div style="background: linear-gradient(45deg, #fff3e0, #fce4ec); padding: 20px; border-radius: 15px; margin: 25px 0; border: 2px solid #ffb74d;">
+      <h4 style="color: #e65100; margin-bottom: 10px;">📧 Formulario de Contacto Web</h4>
+      <p>También puedes comunicarte con nosotros a través de nuestro formulario web en línea, accesible las 24 horas. Tu mensaje será atendido por nuestro equipo especializado con máxima confidencialidad médica.</p>
+      <a href="#" style="background: #ffb74d; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-block; margin-top: 10px;">Acceder al Formulario</a>
+    </div>
+
+    <p><strong>¡En Clínica Salus, tu salud es nuestro compromiso más importante!</strong></p>
+  </main>
+
+  <footer>
+    &copy; 2025 Clínica Salus. Todos los derechos reservados.
+  </footer>
+
+</body>
+</html>

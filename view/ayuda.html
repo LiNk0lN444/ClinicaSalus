@@ -1,0 +1,261 @@
+<?php
+// Asume que este archivo está en la ruta 'vistas/paciente/help.php'
+session_start();
+
+// Determinar el estado de la sesión para ajustar la navegación
+$is_logged_in = isset($_SESSION['cod_usu']);
+$usuario_nombre = $is_logged_in ? htmlspecialchars($_SESSION['usuario_nombre'] ?? 'Usuario') : 'Invitado';
+
+// Definir las rutas base de la navegación según el estado
+if ($is_logged_in) {
+    $inicio_link = "../menu_paciente.php";
+    $nosotros_link = "nosotros.html";
+    $servicios_link = "paciente_servicios.php";
+    $citas_link = "paciente_turnos.php";
+    $login_logout_link = "../../controller/logout.controller.php";
+    $login_logout_text = "Cerrar sesión";
+} else {
+    $inicio_link = "../../index.php"; // Volver a la página principal no logueada
+    $nosotros_link = "login.php";
+    $servicios_link = "login.php";
+    $citas_link = "login.php";
+    $login_logout_link = "login.php";
+    $login_logout_text = "Iniciar sesión";
+}
+?>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Soporte y Guía - Clínica Vitalis</title>
+    <link rel="shortcut icon" type="image/x-icon" href="../img/vitalisblan.png">
+    <style>
+        /* BASE Y ESTRUCTURA */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            color: #003f6b;
+            background-image: url("../img/clinica.webp"); /* Ruta ajustada */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column; /* Para implementar el Sticky Footer */
+        }
+        
+        /* HEADER */
+        header {
+            background-color: #005b96;
+            color: white;
+            padding: 20px 40px;
+            position: relative;
+            min-height: 140px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            height: 120px;
+        }
+
+        .header-text {
+            padding-left: 150px;
+        }
+        
+        header h1 {
+            font-size: 32px;
+            margin: 0;
+            text-align: center;
+        }
+
+        header p {
+            margin: 0;
+            opacity: 0.9;
+            text-align: center;
+        }
+
+        /* NAVEGACIÓN */
+        nav {
+            background-color: #003f6b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            padding: 15px 20px;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #004f84;
+        }
+
+        .nav-left, .nav-right {
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-right h1 {
+            color: #f4f4f4;
+            margin: 0;
+            font-size: 1.1rem;
+            padding: 0 10px;
+        }
+
+        /* CONTENIDO PRINCIPAL Y HERO */
+        .main-content {
+            flex-grow: 1; /* Ocupa el espacio restante antes del footer */
+            padding: 20px;
+        }
+
+        .hero {
+            padding: 40px 20px;
+            text-align: center;
+            color: #005b96;
+            background: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.5em;
+        }
+
+        .hero h2 {
+            font-size: 1.2em;
+            margin-top: 10px;
+            font-weight: normal;
+        }
+
+        .contenedor {
+            padding: 30px 20px;
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        /* Video Responsivo */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* Relación de aspecto 16:9 (460/640 = 0.71875 -> 71.875% si usaras los píxeles, pero 16:9 es estándar 56.25%) */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            margin: auto; /* Centrar el contenedor del video */
+        }
+
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #003f6b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto; /* Empuja el footer al final */
+        }
+        
+        /* Media Queries */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                min-height: auto;
+            }
+            .logo-img {
+                position: static;
+                height: 80px;
+                margin-bottom: 10px;
+            }
+            .header-text {
+                padding-left: 0;
+            }
+            nav {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .nav-left, .nav-right {
+                flex-direction: column;
+                width: 100%;
+            }
+            nav a {
+                padding: 10px 15px;
+            }
+            .contenedor {
+                margin: 20px 10px;
+                padding: 20px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="../img/vitalis.png" class="logo-img" alt="Logo Vitalis">
+        <div class="header-text">
+            <h1>Clínica Vitalis</h1>
+            <p>Proteger tu salud con la mejor calidad es nuestro objetivo</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-left">
+            <a href="<?php echo $inicio_link; ?>">Inicio</a>
+            <a href="<?php echo $nosotros_link; ?>">Nosotros</a>
+            <a href="<?php echo $servicios_link; ?>">Servicios</a>
+            <a href="<?php echo $citas_link; ?>">Turnos</a>
+            <a href="help.php">Soporte Guía</a>
+        </div>
+        <div class="nav-right">
+            <a href="<?php echo $login_logout_link; ?>"><?php echo $login_logout_text; ?></a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="hero">
+            <h1>Centro de Soporte y Guía Rápida</h1>
+            <p><h2>Aquí tienes el video que explica cómo usar la plataforma:</h2></p>
+        </div>
+
+        <div class="contenedor">
+            <div class="video-container">
+                <video controls>
+                    <source src="../vid/guia.mp4" type="video/mp4">
+                    Tu navegador no soporta el elemento de video.
+                </video>
+            </div>
+            <p style="margin-top: 20px; font-size: 1.1em; color: #444;">Si el video no resuelve tu consulta, por favor visita nuestra página de <a href="<?php echo $citas_link; ?>" style="color: #005b96; font-weight: bold;">Contacto</a>.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Clínica Vitalis. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>

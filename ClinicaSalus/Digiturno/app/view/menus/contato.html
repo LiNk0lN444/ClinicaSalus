@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contacto - Clínica Vitalis</title>
+    <link rel="shortcut icon" type="image/x-icon" href="../img/vitalisblan.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Base y Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'Times New Roman', Times, serif;
+            color: #003f6b;
+            /* Fondo de imagen de la clínica */
+            background-image: url("../img/clinica.webp"); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Hace que el fondo no se mueva al hacer scroll */
+        }
+
+        /* ---------------------------------- */
+        /* HEADER y Navegación (Limpieza de estilos duplicados) */
+        /* ---------------------------------- */
+        header {
+            background-color: #005b96;
+            color: white;
+            padding: 20px 0;
+            position: relative;
+            text-align: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo-img {
+            height: 140px;
+            position: absolute;
+            top: -20px; /* Ajusta la posición de la imagen para que quede bien centrada/visible */
+            left: 20px;
+        }
+
+        .intro {
+            padding: 10px 0;
+            margin-top: 0; /* Eliminamos el margin-top innecesario */
+        }
+
+        .intro h2 {
+            font-size: 36px;
+            margin-bottom: 5px;
+            color: #ffffff;
+            margin-left: 140px; /* Mueve el título para que no choque con el logo */
+        }
+
+        .subtitulo {
+            font-size: 16px;
+            color: #f4f4f4;
+            margin-left: 140px;
+        }
+        
+        /* Barra de navegación */
+        nav {
+            background-color: #003f6b;
+            display: flex;
+            justify-content: flex-start; /* Alineación a la izquierda */
+            padding: 0 20px;
+        }
+
+        nav a {
+            color: white;
+            padding: 15px 20px;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #004f84;
+        }
+
+        /* ---------------------------------- */
+        /* Contenido Principal */
+        /* ---------------------------------- */
+
+        .contenido {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 40px;
+            /* Reducción de la transparencia para mejor legibilidad */
+            background-color: rgba(255, 255, 255, 0.95); 
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            min-height: 400px; /* Altura mínima para asegurar espacio */
+        }
+
+        .contenido h3 {
+            color: #003e73;
+            font-size: 28px;
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #005b96;
+            margin-bottom: 20px;
+        }
+
+        .contenido p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-top: 10px;
+            color: #333;
+        }
+
+        .email-link {
+            font-size: 20px;
+            font-weight: bold;
+            color: #005b96;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .email-link:hover {
+            color: #003e73;
+            text-decoration: underline;
+        }
+
+        /* ---------------------------------- */
+        /* FOOTER (Solucionando el margin-top excesivo) */
+        /* ---------------------------------- */
+
+        footer {
+            background-color: #003f6b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            /* Usamos margin-top: auto; y un flexbox en el body si se requiere, 
+               pero para un diseño simple, aseguraremos que el body tenga min-height: 100vh 
+               para empujar el footer hacia abajo. */
+        }
+        
+        /* Estilo para empujar el footer al final de la página (Sticky Footer) */
+        /* Esto requiere un contenedor flex en el body si se quiere evitar el margin excesivo */
+        /* Dado que el CSS no está completo para un sticky footer, eliminamos el margin excesivo
+           y dejamos que el contenido dicte la posición. */
+        .wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        main.contenido {
+            flex-grow: 1; /* Permite que el contenido se expanda */
+        }
+
+
+        /* ---------------------------------- */
+        /* Media Queries */
+        /* ---------------------------------- */
+
+        @media (max-width: 768px) {
+            .logo-img {
+                position: static;
+                height: 100px;
+                margin-bottom: 10px;
+            }
+            .logo-container {
+                flex-direction: column;
+            }
+            .intro h2, .subtitulo {
+                margin-left: 0;
+                text-align: center;
+            }
+            nav {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            nav a {
+                padding: 10px 15px;
+            }
+            .contenido {
+                margin: 30px 15px;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body class="wrapper"> <header>
+        <div class="logo-container">
+            <img src="../img/vitalis.png" class="logo-img" alt="Logo Vitalis">
+            <div class="intro">
+                <h2>Contacto</h2>
+                <p class="subtitulo">Clínica Vitalis: Cuidando tu Bienestar con Profesionalismo y Cercanía</p>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <a href="../menu_paciente.php">Inicio</a>
+        <a href="../menus/nosotros.html">Nosotros</a>
+        <a href="../menus/paciente_servicios.php">Servicios</a>
+        <a href="../menus/paciente_turnos.php">Mis Turnos</a>
+        <a href="#">Contacto</a>
+        <a href="help.html">Soporte Guia</a>
+    </nav>
+
+    <main class="contenido">
+        <h3>¿Necesitas Ayuda? Contáctanos</h3>
+        <p>Si tienes alguna pregunta, problema o duda sobre nuestros servicios, turnos, o cualquier otra inquietud, puedes contactarte con nuestro equipo de soporte directamente a nuestro correo electrónico.</p>
+        
+        <p style="margin-top: 25px;">
+            **Correo de Contacto:** <a href="mailto:clinicavitalisco@gmail.com" class="email-link">clinicavitalisco@gmail.com</a>
+        </p>
+        
+        <p>Estaremos encantados de asistirte a la brevedad posible.</p>
+    </main>
+    
+    <footer>
+        &copy; 2025 Clínica Vitalis. Todos los derechos reservados.
+    </footer>
+
+</body>
+</html>
